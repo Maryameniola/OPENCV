@@ -1,0 +1,13 @@
+import cv2
+
+
+# Loading image from a file
+image = cv2.imread('/Users/maryam/Documents/OPEN CV/PHOTOS/CAT.jpg')
+
+# Converting an image to grayscale form
+gray_image = cv2.cvtColor(image, cv2.COLOR_BGR2GRAY)
+
+# Displaying the grayscale image
+cv2.imshow('Gray PHOTOS', gray_image)
+cv2.waitKey(0)
+cv2.destroyAllWindows()
