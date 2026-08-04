@@ -1,14 +1,31 @@
 import cv2
 
-image = cv2.imread('/Users/maryam/Documents/OPEN CV/PHOTOS/CAT.jpg')
+face_cascade = cv2.CascadeClassifier(
+    "haarcascade_frontalface_default.xml"
+)
 
-if image is None:
-    raise ValueError("Image not loaded")
+cap = cv2.VideoCapture(0)
 
-gray_image = cv2.cvtColor(image, cv2.COLOR_BGR2GRAY)
+while True:
+    ret, frame = cap.read()
 
-edges = cv2.Canny(gray_image, 50, 150)
+    gray = cv2.cvtColor(frame, cv2.COLOR_BGR2GRAY)
 
-cv2.imshow('Edges', edges)
-cv2.waitKey(0)
+    faces = face_cascade.detectMultiScale(gray, 1.1, 5)
+
+    for (x, y, w, h) in faces:
+        cv2.rectangle(
+            frame,
+            (x, y),
+            (x+w, y+h),
+            (255, 0, 0),
+            2
+        )
+
+    cv2.imshow("Face Detection", frame)
+
+    if cv2.waitKey(1) & 0xFF == ord('q'):
+        break
+
+cap.release()
 cv2.destroyAllWindows()
