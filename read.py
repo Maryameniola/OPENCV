@@ -20,7 +20,7 @@ while True:
             (x+w, y+h),
             (255, 0, 0),
             2
-        )2
+        )
 
     cv2.imshow("Face Detection", frame)
 
